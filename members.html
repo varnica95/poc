@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Members</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 1.5rem;
+      background: #f5f5f5;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    h1 { margin: 0; font-size: 1.25rem; color: #333; }
+    .btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-danger {
+      background: #dc2626;
+      color: white;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8125rem;
+    }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-link { background: #2563eb; color: white; }
+    .btn-link:hover { background: #1d4ed8; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    th {
+      background: #f8fafc;
+      font-weight: 600;
+      color: #475569;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafafa; }
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: #22c55e;
+      border-radius: 12px;
+      cursor: pointer;
+      border: none;
+    }
+    .toggle::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: white;
+      border-radius: 50%;
+      top: 3px;
+      left: 23px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    .toggle.inactive {
+      background: #cbd5e1;
+    }
+    .toggle.inactive::after { left: 3px; }
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      max-width: 420px;
+      width: 90%;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+    }
+    .modal h2 { margin: 0 0 1rem; font-size: 1.125rem; }
+    .modal-section {
+      margin-bottom: 1.25rem;
+    }
+    .modal-section label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 0.35rem;
+    }
+    .modal select, .modal input {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.875rem;
+    }
+    .modal input:focus, .modal select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37,99,235,0.2);
+    }
+    .link-row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    .link-row select { flex: 1; }
+    .divider {
+      height: 1px;
+      background: #e5e7eb;
+      margin: 1rem 0;
+    }
+    .divider-label {
+      font-size: 0.75rem;
+      color: #6b7280;
+      margin: 1rem 0 0.5rem;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #374151;
+    }
+    .btn-secondary:hover { background: #d1d5db; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Members</h1>
+    <button type="button" class="btn btn-primary" id="openAddMember">Add Member</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Domain</th>
+        <th>Active</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="membersTableBody">
+      <tr data-member-id="1">
+        <td>John Doe</td>
+        <td>Frontend, Mobile</td>
+        <td>
+          <button type="button" class="toggle" aria-label="Toggle active" title="Active"></button>
+        </td>
+        <td>
+          <button type="button" class="btn btn-danger remove-btn">Unlink</button>
+        </td>
+      </tr>
+      <tr data-member-id="2">
+        <td>Jane Smith</td>
+        <td>Backend, Data & AI</td>
+        <td>
+          <button type="button" class="toggle" aria-label="Toggle active" title="Active"></button>
+        </td>
+        <td>
+          <button type="button" class="btn btn-danger remove-btn">Unlink</button>
+        </td>
+      </tr>
+      <tr data-member-id="3">
+        <td>Bob Wilson</td>
+        <td>Mobile, Frontend</td>
+        <td>
+          <button type="button" class="toggle inactive" aria-label="Inactive" title="Inactive"></button>
+        </td>
+        <td>
+          <button type="button" class="btn btn-danger remove-btn">Unlink</button>
+        </td>
+      </tr>
+      <tr data-member-id="4">
+        <td>Alice Brown</td>
+        <td>Data & AI, Backend, Frontend</td>
+        <td>
+          <button type="button" class="toggle" aria-label="Toggle active" title="Active"></button>
+        </td>
+        <td>
+          <button type="button" class="btn btn-danger remove-btn">Unlink</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="overlay" id="addMemberOverlay">
+    <div class="modal">
+      <h2>Add Member</h2>
+
+      <div class="modal-section">
+        <label>Link existing member to this project</label>
+        <div class="link-row">
+          <select id="existingMemberSelect">
+            <option value="">Select a member…</option>
+            <option value="5">Mike Johnson</option>
+            <option value="6">Sarah Lee</option>
+            <option value="7">Tom Davis</option>
+          </select>
+          <button type="button" class="btn btn-link" id="linkMemberBtn">Link</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="divider-label">Or add a new member</div>
+
+      <form id="newMemberForm">
+        <div class="modal-section">
+          <label for="firstName">First name</label>
+          <input type="text" id="firstName" name="firstName" placeholder="First name">
+        </div>
+        <div class="modal-section">
+          <label for="lastName">Last name</label>
+          <input type="text" id="lastName" name="lastName" placeholder="Last name">
+        </div>
+        <div class="modal-section">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="email@example.com">
+        </div>
+        <div class="modal-section">
+          <label for="type">Type</label>
+          <select id="type" name="type">
+            <option value="internal">Internal</option>
+            <option value="client">Client</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="closeModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add new member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const overlay = document.getElementById('addMemberOverlay');
+      const openBtn = document.getElementById('openAddMember');
+      const closeBtn = document.getElementById('closeModal');
+      const linkBtn = document.getElementById('linkMemberBtn');
+      const existingSelect = document.getElementById('existingMemberSelect');
+      const newMemberForm = document.getElementById('newMemberForm');
+      const tbody = document.getElementById('membersTableBody');
+
+      openBtn.addEventListener('click', function () {
+        overlay.classList.add('open');
+      });
+
+      function closeModal() {
+        overlay.classList.remove('open');
+      }
+
+      closeBtn.addEventListener('click', closeModal);
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeModal();
+      });
+
+      // Toggle active state
+      tbody.addEventListener('click', function (e) {
+        if (e.target.classList.contains('toggle')) {
+          e.target.classList.toggle('inactive');
+          e.target.setAttribute('title', e.target.classList.contains('inactive') ? 'Inactive' : 'Active');
+          e.target.setAttribute('aria-label', e.target.classList.contains('inactive') ? 'Inactive' : 'Active');
+        }
+        if (e.target.classList.contains('remove-btn')) {
+          var row = e.target.closest('tr');
+          if (row) row.remove();
+        }
+      });
+
+      // Link existing member
+      linkBtn.addEventListener('click', function () {
+        var opt = existingSelect.options[existingSelect.selectedIndex];
+        if (!opt || !opt.value) return;
+        var name = opt.textContent.trim();
+        addRow(name, '');
+        existingSelect.value = '';
+        closeModal();
+      });
+
+      function addRow(name, domain) {
+        var id = 'm' + Date.now();
+        var tr = document.createElement('tr');
+        tr.setAttribute('data-member-id', id);
+        tr.innerHTML =
+          '<td>' + escapeHtml(name) + '</td>' +
+          '<td>' + escapeHtml(domain) + '</td>' +
+          '<td><button type="button" class="toggle" aria-label="Toggle active" title="Active"></button></td>' +
+          '<td><button type="button" class="btn btn-danger remove-btn">Unlink</button></td>';
+        tbody.appendChild(tr);
+      }
+
+      function escapeHtml(s) {
+        var div = document.createElement('div');
+        div.textContent = s;
+        return div.innerHTML;
+      }
+
+      newMemberForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var first = document.getElementById('firstName').value.trim();
+        var last = document.getElementById('lastName').value.trim();
+        var email = document.getElementById('email').value.trim();
+        if (!first || !last || !email) return;
+        addRow(first + ' ' + last, document.getElementById('type').value);
+        newMemberForm.reset();
+        closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
